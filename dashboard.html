@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantity Measurement – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="navbar-icon">📏</span>
+      <h1 class="navbar-title">Welcome to Quantity Measurement</h1>
+    </div>
+    <div class="navbar-right">
+      <span class="welcome-msg" id="welcome-msg"></span>
+      <button class="logout-btn" onclick="handleLogout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════
+       MAIN CALCULATOR CARD
+  ══════════════════════════════ -->
+  <main class="main">
+    <div class="q-card">
+
+      <div class="section-label">Choose Type</div>
+      <div class="type-grid" id="type-grid">
+        <!-- Rendered by dashboard.js -->
+      </div>
+
+      <div class="section-label">Choose Action</div>
+      <div class="action-tabs" id="action-tabs">
+        <!-- Rendered by dashboard.js -->
+      </div>
+
+      <!-- Arithmetic operator row (shown only in arithmetic mode) -->
+      <div id="arith-op-row" class="arith-op" style="display:none;">
+        <span class="op-label">Operation:</span>
+        <button class="op-btn active" data-op="+" onclick="setOp(this,'+')">+</button>
+        <button class="op-btn"        data-op="-" onclick="setOp(this,'-')">−</button>
+        <button class="op-btn"        data-op="/" onclick="setOp(this,'/')">÷</button>
+      </div>
+
+      <div class="inputs-row">
+        <div class="ig">
+          <label id="lbl-val1">From</label>
+          <input id="val1" type="number" value="1" min="0" step="any" />
+          <select id="unit1"></select>
+        </div>
+        <div class="ig">
+          <label id="lbl-val2">To</label>
+          <input id="val2" type="number" value="1" min="0" step="any" />
+          <select id="unit2"></select>
+        </div>
+      </div>
+
+      <button class="calc-btn" id="calc-btn" onclick="calculate()">
+        Calculate ↗
+      </button>
+
+      <div id="result-box" class="result-box" style="display:none;">
+        <div class="result-text" id="result-text"></div>
+      </div>
+
+      <div id="error-box" class="error-box" style="display:none;">
+        <div class="error-text" id="error-text"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

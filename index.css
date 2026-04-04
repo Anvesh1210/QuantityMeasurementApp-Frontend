@@ -1,0 +1,323 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   index.css  –  Login & Register page styles
+   Quantity Measurement App
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── RESET ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── DESIGN TOKENS ─────────────────────────────── */
+:root {
+  --blue:        #2563eb;
+  --blue-dark:   #1d4ed8;
+  --blue-deeper: #1e3a8a;
+  --blue-soft:   #eff6ff;
+  --blue-muted:  #bfdbfe;
+  --border:      #dbeafe;
+  --bg-page:     #f3f8ff;
+  --green:       #2d9d5f;
+  --red:         #e53e3e;
+  --text-primary:#2c2c2c;
+}
+
+/* ── BASE ──────────────────────────────────────── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-page);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* ── VIEW ROUTER ───────────────────────────────── */
+.view          { display: none; }
+.view.active   { display: block; }
+
+/* ── PAGE WRAPPER ──────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: var(--bg-page);
+}
+
+/* ── CARD ──────────────────────────────────────── */
+.auth-card {
+  width: 850px;
+  max-width: 95%;
+  background: #ffffff;
+  border-radius: 16px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(29, 78, 216, 0.16);
+  border: 1px solid var(--border);
+  animation: fadeUp 0.4s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── LEFT PANEL ────────────────────────────────── */
+.left-panel {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-right: 1px solid var(--border);
+  padding: 50px 30px;
+  background: linear-gradient(165deg, #ffffff 0%, #f3f8ff 45%, #dbeafe 100%);
+}
+
+.banner-wrap {
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner-img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── RIGHT PANEL ───────────────────────────────── */
+.right-panel {
+  width: 50%;
+  padding: 38px 34px;
+}
+
+/* ── TABS ──────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tab {
+  cursor: pointer;
+  color: #aaa;
+  position: relative;
+  padding-bottom: 7px;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.tab:hover { color: #555; }
+
+.tab.active { color: #111; }
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+
+/* ── BANNERS ───────────────────────────────────── */
+.banner-notice {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.banner-notice.error {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  color: #c53030;
+}
+
+.banner-notice.success {
+  background: #f4fff7;
+  border: 1px solid #1db954;
+  color: #0f6e56;
+}
+
+/* ── INPUT GROUP ───────────────────────────────── */
+.input-group { margin-bottom: 16px; }
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #ffffff;
+}
+
+.input-group input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input-group input.err {
+  border-color: var(--red) !important;
+  background: #fff8f6;
+}
+
+.input-group input.ok {
+  border-color: var(--green) !important;
+  background: #f4fff7;
+}
+
+/* ── ERROR MESSAGE ─────────────────────────────── */
+.err-msg {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+/* ── PASSWORD WRAPPER ──────────────────────────── */
+.password-wrapper { position: relative; }
+
+.password-wrapper input { padding-right: 46px; }
+
+.toggle-pw {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 17px;
+  user-select: none;
+}
+
+/* ── PRIMARY BUTTON ────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  padding: 13px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 10px;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, transform 0.08s;
+}
+
+.btn-primary:hover  { background: var(--blue-dark); }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* ── BOTTOM TEXT ───────────────────────────────── */
+.bottom-text {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #666;
+}
+
+.bottom-text a {
+  color: var(--blue-dark);
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bottom-text a:hover { text-decoration: underline; }
+
+/* ── DIVIDER LABEL ─────────────────────────────── */
+.signin-with {
+  text-align: center;
+  margin: 18px 0 10px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── GOOGLE BUTTON ─────────────────────────────── */
+.google-btn {
+  width: 100%;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+  background: rgba(107, 114, 128, 0.08);
+  border: 1.5px solid transparent;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.google-btn:hover {
+  border-color: var(--blue-dark);
+  background: rgba(107, 114, 128, 0.13);
+  color: var(--blue-dark);
+}
+
+.google-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 768px) {
+  .auth-card { flex-direction: column; }
+
+  .left-panel,
+  .right-panel { width: 100%; }
+
+  .left-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 28px 22px;
+  }
+
+  .right-panel { padding: 28px 22px; }
+}
